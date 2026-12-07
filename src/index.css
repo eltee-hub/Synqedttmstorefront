@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --color-cloud: #edf2f8;
+  --color-panel: #f6f9fd;
+  --color-edge: #e3eaf3;
+  --color-ink: #0e2238;
+  --color-muted: #546b84;
+  --color-sky: #8ccbfa;
+  --color-brand: #3b9bea;
+  --color-deep: #0f4c8a;
+}
+
+@keyframes enter-panel {
+  from { opacity: .75; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes reveal-trend {
+  from { clip-path: inset(0 94% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes sweep-segment {
+  from { stroke-dasharray: 0 100; stroke-opacity: 0; }
+  18% { stroke-opacity: 1; }
+  to { stroke-opacity: 1; }
+}
+
+@utility sweep-segment {
+  animation: sweep-segment 620ms cubic-bezier(.22,1,.36,1) backwards;
+}
+
+@utility enter-panel {
+  animation: enter-panel 360ms cubic-bezier(.22,1,.36,1);
+}
+
+@utility reveal-trend {
+  animation: reveal-trend 780ms cubic-bezier(.35,.1,.25,1) 90ms both;
+}
+
+@layer base {
+  body { font-family: 'Plus Jakarta Sans', Inter, sans-serif; background: #edf2f8; color: #0e2238; font-size: 14px; }
+  button, select { cursor: pointer; }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

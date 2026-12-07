@@ -1,0 +1,10 @@
+{
+  "description": "Manage sales, orders, inventory, customers, transactions, and invoices in one dashboard built for sellers and small business owners.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
